@@ -156,12 +156,121 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ## English
 
-WeChat Channels (视频号) API: account search, an account's videos, video details, comments, stats and live replays, through one key, no QR login, paid per call.
+The WeChat Channels (视频号) API from DataXAPI finds accounts and videos by keyword and reads an account's videos, video details, comments, stats, transcripts and live replays as JSON. There are 17 endpoints from $0.015 a call, and you need no WeChat account or QR login. Errors are not charged.
 
-No platform account, cookie or QR login. Paid per call from $0.015; errors are not charged. Free trial: up to 333 calls, no card. [Get a key](https://dataxapi.com/signin/?button=gh-wechat-channels-api) · [All endpoints](https://dataxapi.com/apis/?ref=gh-wechat-channels-api) · MCP: `https://api.dataxapi.com/mcp`.
+[Get a key](https://dataxapi.com/signin/?button=gh-wechat-channels-api) (free trial of up to 333 calls, no card) · [All endpoints](https://dataxapi.com/apis/?ref=gh-wechat-channels-api) · [Prices](https://dataxapi.com/prices.json?ref=gh-wechat-channels-api)
+
+### All 17 endpoints
+
+#### Videos
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [WeChat Channels video search](https://dataxapi.com/apis/wechat_channels/videos/search/?ref=gh-wechat-channels-api) | Get a page of WeChat Channels videos for search terms through WeChat Search, by relevance, newest or hottest, filtered by time posted: description, the account's name and avatar, time published, likes and saves, length, cover. WeChat Search gives no account ID, and a video's ID is an encrypted one starting with export/: given as export_id to wechat_channels.videos.get it yields the numeric ID, the video file's address and the key that decrypts it; it expires, so use it soon. | $0.02 a call | `wechat_channels.videos.search` |
+| [WeChat Channels video detail](https://dataxapi.com/apis/wechat_channels/videos/get/?ref=gh-wechat-channels-api) | Get one WeChat Channels video by its ID, a search result's export/ ID or its share link: description, author, time published, likes, comments, forwards, saves, and the video file's address with the key that decrypts it. | $0.02 a call | `wechat_channels.videos.get` |
+| [WeChat Channels video comments](https://dataxapi.com/apis/wechat_channels/videos/comments/list/?ref=gh-wechat-channels-api) | Get a page of top-level comments on a WeChat Channels video by its ID: text, commenter, likes, time posted, IP location. | $0.02 a call | `wechat_channels.videos.comments.list` |
+| [WeChat Channels video share link](https://dataxapi.com/apis/wechat_channels/videos/share_link/get/?ref=gh-wechat-channels-api) | Make a link that opens a WeChat Channels video in WeChat, by the video's ID (it starts with weixin.qq.com/sph/). Each call makes a different link for the same video, and an older one still leads to it; a link cannot be built from the ID. | $0.02 a call | `wechat_channels.videos.share_link.get` |
+| [WeChat Channels video stats](https://dataxapi.com/apis/wechat_channels/videos/metrics/?ref=gh-wechat-channels-api) | Get the latest counts of a WeChat Channels video by its ID: likes, comments, shares, saves, with its description and account. They are not read at the moment of the call and may be a few hours old; the answer says when they were taken. Cheaper than the whole video. | $0.015 a call | `wechat_channels.videos.metrics` |
+| [WeChat Channels video download](https://dataxapi.com/apis/wechat_channels/videos/media/get/?ref=gh-wechat-channels-api) | Give a WeChat Channels video by its ID, share link or a search result's export/ ID and get the video file's address (with width, height, size and length), the cover, and the method and key that decrypt it: only the first 131072 bytes of a Channels file are encrypted, and once decrypted as decrypt says, it is a playable MP4. Use the address and key of one answer together; no headers are needed. Once the address stops working, another call gives a new pair. | $0.02 a call | `wechat_channels.videos.media.get` |
+| [WeChat Channels video transcript](https://dataxapi.com/apis/wechat_channels/videos/transcript/get/?ref=gh-wechat-channels-api) | Give a WeChat Channels video's share link, ID or a search result's export/ ID and get what is said in it: the whole text, each sentence with its start and end time, and ready SRT subtitles, with the caption, author and length; speakers can be told apart. The Channels file is decrypted for you. Charged a call, plus by the minute of video when its speech is recognised. A video of up to 5 minutes comes back as text; one over 5 minutes and up to 2 hours is answered at once with a job: call again with it a little later for the text, charged by its actual minutes and only when the text is delivered. | $0.02 a call, plus $0.0038 a minute of video | `wechat_channels.videos.transcript.get` |
+
+#### Accounts
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [WeChat Channels account videos](https://dataxapi.com/apis/wechat_channels/users/videos/list/?ref=gh-wechat-channels-api) | Get a page of the videos a WeChat Channels account published, newest first, by the account's ID: description, time published, likes, comments, forwards, saves, length. | $0.02 a call | `wechat_channels.users.videos.list` |
+| [WeChat Channels account search](https://dataxapi.com/apis/wechat_channels/users/search/?ref=gh-wechat-channels-api) | Find WeChat Channels accounts by name: the name has to match exactly, and every account of that name is returned, with its ID, name, signature, avatar, whether it is verified and what the verification says. The ID can be passed to the Channels profile, video list, live replay and other endpoints. | $0.06 a call | `wechat_channels.users.search` |
+| [WeChat Channels account profile](https://dataxapi.com/apis/wechat_channels/users/get/?ref=gh-wechat-channels-api) | Get a WeChat Channels account by its ID: name, signature, avatar, IP location, number of videos. | $0.02 a call | `wechat_channels.users.get` |
+| [WeChat Channels account collections](https://dataxapi.com/apis/wechat_channels/users/collections/list/?ref=gh-wechat-channels-api) | Get every public collection of a WeChat Channels account by the account's ID: name, description, cover, number of videos, when it was last updated. A collection's ID is what the endpoint that lists its videos takes. | $0.02 a call | `wechat_channels.users.collections.list` |
+| [WeChat Channels live replays](https://dataxapi.com/apis/wechat_channels/users/live_replays/list/?ref=gh-wechat-channels-api) | Get the replays of a WeChat Channels account's live streams by the account's ID, newest first, the first page only (up to 48 seen on one): title, time, length, cover, and the replay video's likes, comments, forwards and saves (the counts of the replay as a video, not the stream's viewers or the likes in its room). | $0.02 a call | `wechat_channels.users.live_replays.list` |
+
+#### Comments
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [WeChat Channels comment replies](https://dataxapi.com/apis/wechat_channels/comments/replies/list/?ref=gh-wechat-channels-api) | Get a page of the replies under a comment on a WeChat Channels video, by the comment's and the video's IDs: text, replier, likes, time posted, IP location, which reply each answers. About 10 a page, with further pages. | $0.015 a call | `wechat_channels.comments.replies.list` |
+
+#### Collections
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [WeChat Channels collection videos](https://dataxapi.com/apis/wechat_channels/collections/videos/list/?ref=gh-wechat-channels-api) | Get a page of the videos in a WeChat Channels collection by the collection's ID, in the collection's own order (oldest first), 20 a page: description, author, time published, likes, comments, forwards, saves. | $0.02 a call | `wechat_channels.collections.videos.list` |
+
+#### Backup versions of the endpoints above
+
+| Endpoint | What you get | Price | ID |
+|---|---|---|---|
+| [WeChat Channels account profile (backup)](https://dataxapi.com/apis/wechat_channels/backup/users/get/?ref=gh-wechat-channels-api) | The backup of wechat_channels.users.get: the same parameters and result, priced on its own. No number of videos. | $0.03 a call | `wechat_channels.backup.users.get` |
+| [WeChat Channels account videos (backup)](https://dataxapi.com/apis/wechat_channels/backup/users/videos/list/?ref=gh-wechat-channels-api) | The backup of wechat_channels.users.videos.list: the same parameters and result, priced on its own. | $0.06 a call | `wechat_channels.backup.users.videos.list` |
+| [WeChat Channels video search (backup)](https://dataxapi.com/apis/wechat_channels/backup/videos/search/?ref=gh-wechat-channels-api) | The backup of wechat_channels.videos.search: the same parameters and result, priced on its own. No saves. | $0.1 a call | `wechat_channels.backup.videos.search` |
+
+### Quick start
+
+[Create a key](https://dataxapi.com/signin/?button=gh-wechat-channels-api), then:
+
+```bash
+export DATAXAPI_API_KEY=dx_...
+curl -G "https://api.dataxapi.com/v1/wechat_channels/users/search" \
+  -H "Authorization: Bearer $DATAXAPI_API_KEY" \
+  --data-urlencode 'query=央视新闻'
+```
+
+The same call in Python:
+
+```python
+# pip install dataxapi
+from dataxapi import DataXAPI
+
+dx = DataXAPI()  # reads DATAXAPI_API_KEY
+result = dx.wechat_channels.users.search(query="央视新闻")
+print(result["data"])
+```
+
+Every endpoint answers in one shape: a list in `data.items` or one object in `data.item`, the next page in `page.next_cursor`, what the call cost in `meta.billing.amount`. A field the platform does not give is `null` and named in `meta.unavailable`.
+
+### Use it in Claude, Cursor or ChatGPT (MCP)
+
+Claude Code:
+
+```bash
+claude mcp add --transport http --scope user dataxapi https://api.dataxapi.com/mcp --header "Authorization: Bearer $DATAXAPI_API_KEY"
+```
+
+Cursor, in `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "dataxapi": {
+      "url": "https://api.dataxapi.com/mcp",
+      "headers": {
+        "Authorization": "Bearer dx_..."
+      }
+    }
+  }
+}
+```
+
+ChatGPT and Claude on the web or desktop: add a custom connector with the address `https://api.dataxapi.com/mcp` and sign in to DataXAPI when asked. No key to paste.
+
+Then ask in plain words, for example: "Find the WeChat Channels account 央视新闻 and list its latest videos with likes and comments." Your AI can look up endpoints and prices free before it spends anything.
+
+### Questions
+
+**Do I need a WeChat account or a QR login?**
+
+No. One DataXAPI key is all you need. You sign up with an email address or a Google account.
+
+**Am I charged when a call fails?**
+
+No, errors are not charged. `meta.billing.amount` in each answer is what that call cost, in US dollars.
+
+**How do I get the next page?**
+
+Where an answer has a `page.next_cursor`, send it back as `cursor` with the same parameters. Each page is a call of its own.
 
 ## License
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 2fc4129fe827083f、价格版本 121；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-channels-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 903644e396e7436a、价格版本 131；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-channels-api) 为准。</sub>
