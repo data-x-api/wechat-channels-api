@@ -113,6 +113,7 @@ curl -G "https://api.dataxapi.com/v1/wechat_channels/users/search" \
 
 更完整的小工具：
 
+- [data-x-api/social-media-monitor](https://github.com/data-x-api/social-media-monitor)：每天自动盯视频号账号、关键词和作品，有新的、涨得快的推到飞书、企业微信、钉钉、Slack、Discord
 - [data-x-api/bulk-video-transcripts](https://github.com/data-x-api/bulk-video-transcripts)：批量把视频号视频转成文字：贴一批链接或给一个博主，每条一份逐字稿，另有总表
 
 ## 接进 AI（MCP）
@@ -232,6 +233,8 @@ print(result["data"])
 
 Every endpoint answers in one shape: a list in `data.items` or one object in `data.item`, the next page in `page.next_cursor`, what the call cost in `meta.billing.amount`. A field the platform does not give is `null` and named in `meta.unavailable`.
 
+To watch accounts, keywords and videos on WeChat Channels every day without code, use [social-media-monitor](https://github.com/data-x-api/social-media-monitor): it reports what is new and what is growing fast, and posts it to Slack or Discord.
+
 ### Use it in Claude, Cursor or ChatGPT (MCP)
 
 Claude Code:
@@ -277,4 +280,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 4e34a985f1009b3f、价格版本 144；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-channels-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 6fe256b9abc5a2c7、价格版本 147；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-channels-api) 为准。</sub>
