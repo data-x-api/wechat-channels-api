@@ -44,7 +44,7 @@ DataXAPI 的客户近 30 天里调用最多的几个，从多到少：
 | [微信视频号账号搜索](https://dataxapi.com/zh/apis/wechat_channels/users/search/?ref=gh-wechat-channels-api) | 按名称找视频号账号：名称要一字不差，同名的都返回。给账号编号、名称、简介、头像、是否认证和认证信息；账号编号可以传给视频号的资料、作品列表、直播回放等接口。 | $0.06 一次 | `wechat_channels.users.search` |
 | [微信视频号账号资料](https://dataxapi.com/zh/apis/wechat_channels/users/get/?ref=gh-wechat-channels-api) | 按视频号账号编号取资料：名称、简介、头像、IP 属地、作品数。 | $0.02 一次 | `wechat_channels.users.get` |
 | [微信视频号账号的合集](https://dataxapi.com/zh/apis/wechat_channels/users/collections/list/?ref=gh-wechat-channels-api) | 按视频号账号编号取这个账号公开的全部合集：名称、简介、封面、视频数、最近更新时间。合集编号可以传给取合集里视频的接口。 | $0.02 一次 | `wechat_channels.users.collections.list` |
-| [微信视频号直播回放](https://dataxapi.com/zh/apis/wechat_channels/users/live_replays/list/?ref=gh-wechat-channels-api) | 按视频号账号编号取它的直播回放，从新到旧，只给第一页（实测一页最多 48 条）：标题、开播时间、时长、封面，以及回放视频的点赞、评论、转发、收藏数（是回放这条视频的数，不是直播间的观看、在线或点赞人数）。 | $0.02 一次 | `wechat_channels.users.live_replays.list` |
+| [微信视频号直播回放](https://dataxapi.com/zh/apis/wechat_channels/users/live_replays/list/?ref=gh-wechat-channels-api) | 按视频号账号编号取它的直播回放，从新到旧，只给第一页（实测一页最多 59 条）：标题、开播时间、时长、封面，以及回放视频的点赞、评论、转发、收藏数（是回放这条视频的数，不是直播间的观看、在线或点赞人数）。 | $0.02 一次 | `wechat_channels.users.live_replays.list` |
 
 ### collections
 
@@ -182,7 +182,7 @@ The WeChat Channels (视频号) API from DataXAPI finds accounts and videos by k
 | [WeChat Channels account search](https://dataxapi.com/apis/wechat_channels/users/search/?ref=gh-wechat-channels-api) | Find WeChat Channels accounts by name: the name has to match exactly, and every account of that name is returned, with its ID, name, signature, avatar, whether it is verified and what the verification says. The ID can be passed to the Channels profile, video list, live replay and other endpoints. | $0.06 a call | `wechat_channels.users.search` |
 | [WeChat Channels account profile](https://dataxapi.com/apis/wechat_channels/users/get/?ref=gh-wechat-channels-api) | Get a WeChat Channels account by its ID: name, signature, avatar, IP location, number of videos. | $0.02 a call | `wechat_channels.users.get` |
 | [WeChat Channels account collections](https://dataxapi.com/apis/wechat_channels/users/collections/list/?ref=gh-wechat-channels-api) | Get every public collection of a WeChat Channels account by the account's ID: name, description, cover, number of videos, when it was last updated. A collection's ID is what the endpoint that lists its videos takes. | $0.02 a call | `wechat_channels.users.collections.list` |
-| [WeChat Channels live replays](https://dataxapi.com/apis/wechat_channels/users/live_replays/list/?ref=gh-wechat-channels-api) | Get the replays of a WeChat Channels account's live streams by the account's ID, newest first, the first page only (up to 48 seen on one): title, time, length, cover, and the replay video's likes, comments, forwards and saves (the counts of the replay as a video, not the stream's viewers or the likes in its room). | $0.02 a call | `wechat_channels.users.live_replays.list` |
+| [WeChat Channels live replays](https://dataxapi.com/apis/wechat_channels/users/live_replays/list/?ref=gh-wechat-channels-api) | Get the replays of a WeChat Channels account's live streams by the account's ID, newest first, the first page only (up to 59 seen on one): title, time, length, cover, and the replay video's likes, comments, forwards and saves (the counts of the replay as a video, not the stream's viewers or the likes in its room). | $0.02 a call | `wechat_channels.users.live_replays.list` |
 
 #### Comments
 
@@ -273,4 +273,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 903644e396e7436a、价格版本 131；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-channels-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 3e91a9267e4d952f、价格版本 133；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-channels-api) 为准。</sub>
