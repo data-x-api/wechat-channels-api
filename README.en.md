@@ -117,13 +117,13 @@ No. One DataXAPI key is all you need. You sign up with an email address or a Goo
 
 ### Is there an API that gets a video's file address? Douyin, Xiaohongshu and WeChat Channels
 
-1 call on each of 3 platforms: Douyin's douyin.videos.get gives ext.video_url ($0.002), a Xiaohongshu video note's xiaohongshu.videos.get gives ext.video_url and the platform's Chinese subtitles ($0.02), WeChat Channels' wechat_channels.videos.get gives ext.video_url with ext.decode_key to decrypt it ($0.02); the addresses expire, so use them straight away.
+1 call on each of 3 platforms: Douyin's douyin.videos.get gives ext.video_url ($0.002), a Xiaohongshu video note's xiaohongshu.videos.get gives ext.video_url and the platform's Chinese subtitles ($0.02), WeChat Channels' wechat_channels.videos.get gives ext.video_url with ext.decode_key to decrypt it ($0.02); the addresses expire, so use them straight away. DataXAPI reads Douyin with 50+ endpoints, from $0.0015 a call; failed calls are free. Trial credit: $0.1, charged at each endpoint’s price.
 
 The whole answer: https://dataxapi.com/answers/video-file-url-api-china/?ref=gh-wechat-channels-api
 
 ### China social media data API: one key for Xiaohongshu, Douyin, WeChat
 
-Four things decide an aggregated API: whether it covers the platforms, whether its responses share one shape, how it charges, and whether an AI can use it. DataXAPI puts Xiaohongshu, Douyin, WeChat Official Accounts, Channels and Search, Bilibili, Kuaishou, Weibo, Zhihu and global platforms on one key, 400+ endpoints in one response shape, paid per call, usable from Claude, Cursor and ChatGPT.
+Four things decide an aggregated API: whether it covers the platforms, whether its responses share one shape, how it charges, and whether an AI can use it. DataXAPI puts Xiaohongshu, Douyin, WeChat Official Accounts, Channels and Search, Bilibili, Kuaishou, Weibo, Zhihu and global platforms on one key, 400+ endpoints in one response shape, paid per call, usable from Claude, Cursor and ChatGPT. The $0.1 trial credit is spent at each endpoint’s price. Failed calls are free.
 
 The whole answer: https://dataxapi.com/answers/one-key-china-social-data-api/?ref=gh-wechat-channels-api
 
@@ -150,4 +150,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 2ab257e9aaf88344, price book 161; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-wechat-channels-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog bcc5f20474afd972, price book 169; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-wechat-channels-api) has the current ones.</sub>

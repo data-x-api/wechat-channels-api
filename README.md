@@ -116,37 +116,37 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ### 视频号数据怎么采集？视频号助手、搜一搜、数据接口怎么选
 
-4 种办法：自己账号的数据在视频号助手看；别人的作品在微信里手动看、在搜一搜里搜；自己做抓取要模拟微信客户端，门槛很高；要批量、定期取，就用数据接口。用 DataXAPI，一个账号的作品一页约 15 条 $0.02，一条作品的点赞、评论、转发、收藏 $0.015，不用你的微信。
+4 种办法：自己账号的数据在视频号助手看；别人的作品在微信里手动看、在搜一搜里搜；自己做抓取要模拟微信客户端，门槛很高；要批量、定期取，就用数据接口。用 DataXAPI，一个账号的作品一页约 15 条 $0.02，一条作品的点赞、评论、转发、收藏 $0.015，不用你的微信。DataXAPI 有十几个微信视频号接口，一次 $0.015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/how-to-collect-wechat-channels-data/?ref=gh-wechat-channels-api
 
 ### 视频号账号全部作品怎么导出
 
-先找到账号编号，再一页页调 wechat_channels.users.videos.list。每页约 15 条、$0.02，300 条 $0.4，加上按名字找账号的 $0.06，共 $0.46。每条带文案、发布时间、点赞、评论、转发、收藏。不用你的微信号。
+先找到账号编号，再一页页调 wechat_channels.users.videos.list。每页约 15 条、$0.02，300 条 $0.4，加上按名字找账号的 $0.06，共 $0.46。每条带文案、发布时间、点赞、评论、转发、收藏。不用你的微信号。DataXAPI 有十几个微信视频号接口，一次 $0.015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/export-wechat-channels-account-videos/?ref=gh-wechat-channels-api
 
 ### 微信视频号评论可以导出吗
 
-可以：10 条作品各取 3 页评论约 $0.68，约 720 条，用 wechat_channels.videos.comments.list，每页 $0.02。每条带正文、评论者昵称、点赞、时间和 IP 属地。视频号助手自己的介绍里，我们没有看到导出评论。
+可以：10 条作品各取 3 页评论约 $0.68，约 720 条，用 wechat_channels.videos.comments.list，每页 $0.02。每条带正文、评论者昵称、点赞、时间和 IP 属地。视频号助手自己的介绍里，我们没有看到导出评论。DataXAPI 有十几个微信视频号接口，一次 $0.015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/export-wechat-channels-comments/?ref=gh-wechat-channels-api
 
 ### 视频号播放量在哪看？别人的视频号作品能查到哪些数据
 
-4 个数能取，播放量取不到：视频号前台不显示播放量，作者只能在视频号助手里看自己作品的数据；别人的作品，wechat_channels.videos.metrics 按作品编号取点赞、评论、转发、收藏，$0.015 一次，作品列表和详情还带发布时间和视频时长。
+4 个数能取，播放量取不到：视频号前台不显示播放量，作者只能在视频号助手里看自己作品的数据；别人的作品，wechat_channels.videos.metrics 按作品编号取点赞、评论、转发、收藏，$0.015 一次，作品列表和详情还带发布时间和视频时长。DataXAPI 有十几个微信视频号接口，一次 $0.015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/wechat-channels-play-count/?ref=gh-wechat-channels-api
 
 ### 视频号的 …@finder 账号编号和 export 编号是什么？
 
-视频号账号有一个 v2_ 开头、@finder 结尾的编号，DataXAPI 的账号接口要的就是它，不是 App 里显示的 sph 开头的视频号 ID。export 编号（export/…）是微信搜一搜给视频的加密编号，作品接口不收它。
+视频号账号有一个 v2_ 开头、@finder 结尾的编号，DataXAPI 的账号接口要的就是它，不是 App 里显示的 sph 开头的视频号 ID。export 编号（export/…）是微信搜一搜给视频的加密编号，作品接口不收它。DataXAPI 有十几个微信视频号接口，一次 $0.015 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/wechat-channels-finder-id/?ref=gh-wechat-channels-api
 
 ### 公众号关联的视频号怎么查？同一家的公众号和视频号一起盯
 
-1 次调用：wechat_mp.accounts.get 传公众号原始编号，$0.02，完整档的 ext.channels_id 就是它关联的视频号账号编号，直接传给视频号资料和作品列表，就能把同一家的公众号文章和视频号作品放在一起看。
+1 次调用：wechat_mp.accounts.get 传公众号原始编号，$0.02，完整档的 ext.channels_id 就是它关联的视频号账号编号，直接传给视频号资料和作品列表，就能把同一家的公众号文章和视频号作品放在一起看。DataXAPI 有微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/wechat-official-account-linked-channels/?ref=gh-wechat-channels-api
 
@@ -181,4 +181,4 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 2ab257e9aaf88344、价格版本 161；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-channels-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 bcc5f20474afd972、价格版本 169；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-channels-api) 为准。</sub>
