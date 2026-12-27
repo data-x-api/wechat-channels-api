@@ -18,6 +18,14 @@ The WeChat Channels (视频号) API from DataXAPI finds accounts and videos by k
 | Live replays of an account | [`wechat_channels.users.live_replays.list`](https://dataxapi.com/apis/wechat_channels/users/live_replays/list/?ref=gh-wechat-channels-api) | $0.02 a call |  |
 | What is said in a video | [`wechat_channels.videos.transcript.get`](https://dataxapi.com/apis/wechat_channels/videos/transcript/get/?ref=gh-wechat-channels-api) | $0.02 a call, plus $0.0038 a minute of video |  |
 
+## No code: export free on the site
+
+Open the page, paste a link and save the CSV. **No sign-up**, free, with a daily limit:
+
+- [WeChat Channels comment export](https://dataxapi.com/tools/wechat-channels-comment-export/?ref=gh-wechat-channels-api): the first 30
+
+To export while you browse, use the [browser extension](https://dataxapi.com/tools/browser-extension/?ref=gh-wechat-channels-api): one click saves comments, posts and search results to Excel, pay per use past the free part.
+
 ## Quick start
 
 [Create a key](https://dataxapi.com/signin/?button=gh-wechat-channels-api), put it in `DATAXAPI_API_KEY`, then:
@@ -150,4 +158,4 @@ Where an answer has a `page.next_cursor`, send it back as `cursor` with the same
 
 MIT
 
-<sub>Endpoints and prices from the DataXAPI catalog 974cce55a7e1570e, price book 184; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-wechat-channels-api) has the current ones.</sub>
+<sub>Endpoints and prices from the DataXAPI catalog a9552af8358abaeb, price book 186; [dataxapi.com/apis](https://dataxapi.com/apis/?ref=gh-wechat-channels-api) has the current ones.</sub>
