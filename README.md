@@ -4,7 +4,7 @@
 
 用代码或 AI 取微信视频号的公开数据：按名字找账号，取账号全部作品，查作品的点赞、转发、收藏和评论，导出评论，列出直播回放，把视频转成文字。17 个接口，一把 [DataXAPI](https://dataxapi.com/zh/?ref=gh-wechat-channels-api) Key 都能调，按次付费，$0.015 起，**出错不收费**。不用登录平台账号，不用 Cookie，不开浏览器。
 
-[免费拿 Key：注册送 $0.10 试用，在这里最多 6 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-wechat-channels-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-wechat-channels-api) · [接进 AI（MCP）](#接进-aimcp)。最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
+[免费拿 Key：注册送 $0.10 试用，在这里最多 6 次，不用绑卡](https://dataxapi.com/zh/signin/?button=gh-wechat-channels-api) · [全部接口文档](https://dataxapi.com/zh/apis/?ref=gh-wechat-channels-api) · [一条命令接进 AI](#让-ai-直接用一条命令接好)。最低充 $10，余额不过期；支持支付宝、微信支付和银行卡。
 
 ## 能用来做什么
 
@@ -17,6 +17,20 @@
 | 导出一条作品的评论 | [`wechat_channels.videos.comments.list`](https://dataxapi.com/zh/apis/wechat_channels/videos/comments/list/?ref=gh-wechat-channels-api) | $0.02 一次 | [看教程](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/wechat-channels-video-comments.md) |
 | 看一个号开过哪些直播 | [`wechat_channels.users.live_replays.list`](https://dataxapi.com/zh/apis/wechat_channels/users/live_replays/list/?ref=gh-wechat-channels-api) | $0.02 一次 | [看教程](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/wechat-channels-live-replays.md) |
 | 视频号视频转文字 | [`wechat_channels.videos.transcript.get`](https://dataxapi.com/zh/apis/wechat_channels/videos/transcript/get/?ref=gh-wechat-channels-api) | $0.02 一次，另按视频每分钟 $0.0038 | [看教程](https://github.com/data-x-api/dataxapi/blob/main/docs/zh/guides/video-to-text-xiaohongshu-bilibili-douyin.md) |
+
+## 让 AI 直接用：一条命令接好
+
+WorkBuddy、Claude Code、Codex、Cursor 都能这样接。[先注册](https://dataxapi.com/zh/signin/?button=gh-wechat-channels-api)（免费试用，不用绑卡），电脑装好 Node.js 20 以上，把要接的客户端打开过一次再退出，然后在终端运行：
+
+```bash
+npx -y dataxapi@latest connect
+```
+
+核对浏览器里的验证码，点同意就接好了，不用复制 Key。它先备份原来的配置，只加 DataXAPI 这一项；想撤销，末尾加 `--undo`。重开客户端，直接说：
+
+> 找到视频号“央视新闻”，列出最近一页作品的点赞和转发，说说哪类内容转得最多
+
+查接口和价格免费，可以让它先报价再取。别的客户端看[手动配置](#接进-aimcp)。
 
 ## 不写代码：网页上先免费导出
 
@@ -98,7 +112,7 @@ print(result["meta"]["billing"]["amount"])
 
 ## 接进 AI（MCP）
 
-Claude Code：
+一条命令接好的办法在[上面](#让-ai-直接用一条命令接好)。要自己配，先拿 Key。Claude Code：
 
 ```bash
 claude mcp add --transport http --scope user dataxapi https://api.dataxapi.com/mcp --header "Authorization: Bearer $DATAXAPI_API_KEY"
@@ -119,7 +133,7 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 }
 ```
 
-接上以后直接用中文问，比如：找到视频号“央视新闻”，列出最近 10 条作品的点赞和转发，挑转发最多的一条读评论。AI 花钱前可以先免费查接口和价格。也可以装成技能：`npx skills add data-x-api/skills`。
+接上以后直接用中文问，比如：找到视频号“央视新闻”，列出最近一页作品的点赞和转发，说说哪类内容转得最多。AI 花钱前可以先免费查接口和价格。也可以装成技能：`npx skills add data-x-api/skills`。
 
 ## 常见问题
 
