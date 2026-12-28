@@ -183,6 +183,7 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 - [wechat-mcp-no-login](https://github.com/data-x-api/wechat-mcp-no-login)：不用扫码的公众号 MCP
 - [wechat-article-export](https://github.com/data-x-api/wechat-article-export)：公众号历史文章批量导出成 Markdown 和 CSV
 - [wechat-rss](https://github.com/data-x-api/wechat-rss)：把公众号变成 RSS 订阅
+- [wechat-channels-videos-export](https://github.com/data-x-api/wechat-channels-videos-export)：给名字或一条作品链接，导出一个视频号的全部作品，可补逐字稿、存视频
 - 其他平台的接口：[抖音](https://github.com/data-x-api/douyin-api)、[小红书](https://github.com/data-x-api/xiaohongshu-api)、[公众号和微信](https://github.com/data-x-api/wechat-api)、[微博](https://github.com/data-x-api/weibo-api)、[B站](https://github.com/data-x-api/bilibili-api)、[知乎](https://github.com/data-x-api/zhihu-api)、[快手](https://github.com/data-x-api/kuaishou-api)、[AI 回答](https://github.com/data-x-api/ai-answers-api)、[电商](https://github.com/data-x-api/ecommerce-data-api)、[TikTok](https://github.com/data-x-api/tiktok-api)、[X（推特）](https://github.com/data-x-api/x-twitter-api)、[YouTube](https://github.com/data-x-api/youtube-api)、[Reddit](https://github.com/data-x-api/reddit-api)、[Instagram](https://github.com/data-x-api/instagram-api)、[广告库](https://github.com/data-x-api/ad-library-api)
 - [全部教程和问答](https://github.com/data-x-api/dataxapi/tree/main/docs/zh)
 
@@ -190,4 +191,4 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 1c94505808e40aac、价格版本 190；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-channels-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 9194569bbaff070c、价格版本 191；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-channels-api) 为准。</sub>
