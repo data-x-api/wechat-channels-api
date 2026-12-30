@@ -169,7 +169,7 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 ### 公众号关联的视频号怎么查？同一家的公众号和视频号一起盯
 
-1 次调用：wechat_mp.accounts.get 传公众号原始编号，$0.02，完整档的 ext.channels_id 就是它关联的视频号账号编号，直接传给视频号资料和作品列表，就能把同一家的公众号文章和视频号作品放在一起看。DataXAPI 有微信公众号接口，一次 $0.02 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
+1 次调用：wechat_mp.accounts.get 传公众号原始编号，$0.02，完整档的 ext.channels_id 就是它关联的视频号账号编号，直接传给视频号资料和作品列表，就能把同一家的公众号文章和视频号作品放在一起看。DataXAPI 有十几个微信公众号接口，一次 $0.012 起，失败不收费。试用金 $0.1，能调几次取决于接口单价。
 
 完整说明：https://dataxapi.com/zh/answers/wechat-official-account-linked-channels/?ref=gh-wechat-channels-api
 
@@ -205,4 +205,4 @@ Cursor、Cherry Studio、WorkBuddy 等支持远程 MCP 的客户端：
 
 MIT
 
-<sub>接口和价格取自 DataXAPI 的目录 567d45f03acc203c、价格版本 192；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-channels-api) 为准。</sub>
+<sub>接口和价格取自 DataXAPI 的目录 25282316053e765a、价格版本 196；以 [dataxapi.com/zh/apis](https://dataxapi.com/zh/apis/?ref=gh-wechat-channels-api) 为准。</sub>
